@@ -373,26 +373,27 @@ function render() {
   nextBtn.textContent = cur === deck.length - 1 ? 'Ende' : 'Weiter ›';
 }
 
-// dir > 0: vorwärts, Schritte zurücksetzen · dir < 0: rückwärts, alles zeigen
+// Folie wechseln. Vorwärts erscheinen alle Elemente nacheinander animiert,
+// rückwärts sind sie sofort da.
 function show(i, dir) {
   cur = Math.max(0, Math.min(deck.length - 1, i));
   deck.forEach((s, k) => { s.classList.toggle('active', k === cur); s.inert = k !== cur; });
   deck[cur].scrollTop = 0;
-  deck[cur].querySelectorAll('.r').forEach(el => el.classList.toggle('on', dir < 0));
+  const items = deck[cur].querySelectorAll('.r');
+  items.forEach((el, k) => {
+    el.classList.remove('on');
+    el.style.transitionDelay = dir > 0 ? (0.25 + k * 0.18) + 's' : '0s';
+  });
+  if (dir > 0) {
+    requestAnimationFrame(() => requestAnimationFrame(() => items.forEach(el => el.classList.add('on'))));
+  } else {
+    items.forEach(el => el.classList.add('on'));
+  }
   render();
 }
 
-function next() {
-  const hidden = deck[cur].querySelector('.r:not(.on)');
-  if (hidden) { hidden.classList.add('on'); return; }
-  show(cur + 1, 1);
-}
-
-function prev() {
-  const shown = deck[cur].querySelectorAll('.r.on');
-  if (shown.length) { shown[shown.length - 1].classList.remove('on'); return; }
-  show(cur - 1, -1);
-}
+function next() { show(cur + 1, 1); }
+function prev() { show(cur - 1, -1); }
 
 prevBtn.addEventListener('click', prev);
 nextBtn.addEventListener('click', next);
@@ -451,11 +452,11 @@ function resetStation() {
     document.getElementById(id).value = '';
   });
   document.querySelectorAll('.choice button.sel').forEach(b => b.classList.remove('sel'));
-  show(0, 0);
+  show(0, -1);
 }
 document.getElementById('home').addEventListener('click', resetStation);
 
-show(0, 0);
+show(0, 1);
 </script>
 </body>
 </html>
