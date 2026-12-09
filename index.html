@@ -98,6 +98,26 @@ textarea.notes::placeholder{color:rgba(234,246,255,.45)}
   .top{gap:10px;padding:0 14px}
   .nav{padding:0 14px}
 }
+
+/* Grafik: Hintergrund, Akzente, Mehr-Infos */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg span{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.22),rgba(125,211,252,0) 70%);animation:float 18s ease-in-out infinite}
+.bg span:nth-child(1){width:520px;height:520px;left:-140px;top:-120px}
+.bg span:nth-child(2){width:420px;height:420px;right:-120px;bottom:-100px;animation-duration:22s;background:radial-gradient(circle,rgba(251,191,36,.14),rgba(251,191,36,0) 70%)}
+.bg span:nth-child(3){width:260px;height:260px;left:40%;top:55%;animation-duration:26s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+.kicker::before{content:"";display:inline-block;width:22px;height:2px;background:#fbbf24;margin-right:10px;vertical-align:middle;border-radius:2px}
+h2{text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
+.more{margin-top:16px;max-width:620px;background:rgba(125,211,252,.08);border:1px solid rgba(125,211,252,.35);border-radius:16px;padding:10px 16px}
+.more summary{cursor:pointer;font-weight:700;color:#7dd3fc;list-style:none;font-size:1.05rem;outline:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+  ";color:#fbbf24}
+.more[open] summary::before{content:"–  "}
+.more p{font-size:0.98rem;line-height:1.5;margin:10px 0 4px;opacity:.95}
+.more[open] p{animation:fadeIn .5s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.chip{box-shadow:0 6px 16px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
@@ -107,6 +127,8 @@ textarea.notes::placeholder{color:rgba(234,246,255,.45)}
   <div class="count" id="count">1 / 14</div>
   <button class="home" id="home" type="button">⌂ Zum Start</button>
 </header>
+
+<div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <main class="deck" id="deck">
 
@@ -417,6 +439,29 @@ prevBtn.addEventListener('click', prev);
 nextBtn.addEventListener('click', next);
 
 // Antippen: rechte Seite weiter, linke zurück
+
+/* ---------- Mehr Infos je Folie ---------- */
+const MORE = {
+  1: 'Das Verhalten ist alles, was man von außen sehen oder hören kann: Worte, Tonfall, Blick, Körperhaltung und Handlungen.',
+  2: 'Die inneren Ursachen sind nicht sichtbar. Sie können sich verändern, zum Beispiel wenn Vertrauen wächst. Deshalb kann man sie nicht aus dem Verhalten ablesen, man muss nachfragen.',
+  3: 'Beispiel: Wer sich ständig kratzt, kann gestresst sein, Angst haben oder unruhig sein. Erst das Nachfragen zeigt, was wirklich dahintersteckt.',
+  4: 'Die Regeln helfen, sachlich zu bleiben. „Ich sehe, dass Sie sich kratzen“ ist eine Beobachtung. „Sie sind nervös“ ist schon eine Deutung.',
+  5: 'Früher war der Weg zum Geld Routine. Wenn man ihn plötzlich wieder allein gehen soll, kann das verunsichern, auch wenn man es sich wünscht.',
+  6: 'Wichtig: Beobachtungen sind Fakten, die jeder sehen kann. Deutungen sind Vermutungen und müssen geprüft werden.',
+  7: 'Die Deutungen sind Hypothesen. Im Gespräch und bei gemeinsamen Schritten kann man prüfen, ob sie stimmen.',
+  8: 'Man begleitet zuerst gemeinsam und beobachtet. Notiert werden: Wo wird es unruhig? Wie zeigt sich die Nervosität? Was hilft der Bewohnerin?',
+  9: 'Hilfe: Sichtbar ist, was man sehen oder hören kann. Gefühle und Bedürfnisse sind nicht direkt sichtbar, man kann sie nur vermuten.',
+  10: 'Mögliche Gefühle: Unsicherheit, Angst, Scham. Mögliche Bedürfnisse: Sicherheit, Selbstständigkeit, Anerkennung. Begründe mit der Beobachtung, zum Beispiel „Das Kratzen tritt nur am Bus auf“.',
+  11: 'Gute Sätze sind offen, ohne Vorwurf und sprechen von dem, was man sieht (Ich-Botschaft). Vermeide Sätze wie „Sie müssen“ oder „Das ist doch nicht schlimm“.'
+};
+Object.entries(MORE).forEach(([idx, text]) => {
+  const box = document.createElement('details');
+  box.className = 'more r';
+  box.innerHTML = '<summary>Mehr Infos</summary><p>' + text + '</p>';
+  const host = deck[+idx].firstElementChild;
+  if (host) host.appendChild(box);
+});
+
 /* ---------- Kein Zoomen, kein Scrollen ---------- */
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault()));
 document.addEventListener('touchmove', e => { if (!e.target.closest('textarea')) e.preventDefault(); }, { passive: false });
@@ -426,7 +471,7 @@ document.addEventListener('keydown', e => {
 });
 
 document.addEventListener('click', e => {
-  if (e.target.closest('button, textarea, input, .nav, .top')) return;
+  if (e.target.closest('button, textarea, input, .nav, .top, summary, details')) return;
   if (e.clientX > innerWidth * 0.3) next(); else prev();
 });
 
