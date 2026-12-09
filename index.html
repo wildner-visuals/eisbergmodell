@@ -19,9 +19,7 @@ textarea{user-select:text;touch-action:auto}
 .bar{flex:1;height:6px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dd3fc,#fbbf24);transition:width .5s ease}
 .count{font-size:14px;opacity:.7;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
-.timer{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;font-weight:700;font-size:16px}
-.timer.done{color:#fca5a5}
-.timer button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:12px;padding:8px 14px;background:rgba(255,255,255,.12);color:#eaf6ff;cursor:pointer}
+.home{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:12px;padding:9px 16px;background:rgba(255,255,255,.12);color:#eaf6ff;cursor:pointer;white-space:nowrap}
 
 /* Folien */
 .deck{position:fixed;top:64px;bottom:96px;left:0;right:0}
@@ -81,8 +79,7 @@ textarea.notes::placeholder{color:rgba(234,246,255,.45)}
   .split{grid-template-columns:1fr;align-content:start;gap:18px}
   .slide{padding-top:8px}
   .nav button{min-width:110px;font-size:16px}
-  .timer span.label{display:none}
-}
+  }
 </style>
 </head>
 <body>
@@ -90,10 +87,7 @@ textarea.notes::placeholder{color:rgba(234,246,255,.45)}
 <header class="top">
   <div class="bar"><i id="bar"></i></div>
   <div class="count" id="count">1 / 13</div>
-  <div class="timer" id="timerBox">
-    <span id="time">20:00</span>
-    <button id="tbtn" type="button">Start</button>
-  </div>
+  <button class="home" id="home" type="button">⌂ Zum Start</button>
 </header>
 
 <main class="deck" id="deck">
@@ -420,32 +414,8 @@ document.addEventListener('click', e => {
   el.addEventListener('input', () => localStorage.setItem('eisberg-' + id, el.value));
 });
 
-/* ---------- Stationszeit: 20 Minuten ---------- */
-const timeEl = document.getElementById('time');
-const tbtn = document.getElementById('tbtn');
-const timerBox = document.getElementById('timerBox');
-let left = 20 * 60, timerId = null;
 
-function paintTimer() {
-  const m = Math.floor(left / 60), s = left % 60;
-  timeEl.textContent = m + ':' + String(s).padStart(2, '0');
-  timerBox.classList.toggle('done', left === 0);
-}
-tbtn.addEventListener('click', () => {
-  if (timerId) {
-    clearInterval(timerId); timerId = null; tbtn.textContent = 'Start';
-  } else {
-    if (left === 0) left = 20 * 60;
-    tbtn.textContent = 'Pause';
-    timerId = setInterval(() => {
-      left = Math.max(0, left - 1);
-      paintTimer();
-      if (left === 0) { clearInterval(timerId); timerId = null; tbtn.textContent = 'Neu starten'; }
-    }, 1000);
-  }
-  paintTimer();
-});
-paintTimer();
+document.getElementById('home').addEventListener('click', () => show(0, 0));
 
 show(0, 0);
 </script>
