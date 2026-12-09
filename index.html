@@ -2,15 +2,15 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Eisbergmodell – Station 7</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%8A%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:radial-gradient(1200px 800px at 75% -10%,#16426b 0,#0b1f3a 45%,#061426 100%);color:#eaf6ff;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-textarea{user-select:text}
+html,body{height:100%;margin:0;overflow:hidden;touch-action:manipulation;overscroll-behavior:none;position:fixed;inset:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:radial-gradient(1200px 800px at 75% -10%,#16426b 0,#0b1f3a 45%,#061426 100%);color:#eaf6ff;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-text-size-adjust:100%}
+textarea{user-select:text;touch-action:auto}
 
 /* Kopfzeile */
 .top{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px;z-index:5}
@@ -23,28 +23,28 @@ textarea{user-select:text}
 
 /* Folien */
 .deck{position:fixed;top:64px;bottom:96px;left:0;right:0}
-.slide{position:absolute;inset:0;padding:12px 6vw 24px;opacity:0;transform:translateX(40px);transition:opacity .6s ease,transform .6s ease;pointer-events:none;overflow:auto}
+.slide{position:absolute;inset:0;padding:8px 6vw 12px;opacity:0;transform:translateX(40px);transition:opacity .6s ease,transform .6s ease;pointer-events:none;overflow:hidden}
 .slide.active{opacity:1;transform:none;pointer-events:auto}
 .wrap{max-width:1100px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .split{max-width:1200px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center}
 .center{min-height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
 .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#7dd3fc;font-weight:700;margin-bottom:10px}
-h1{font-size:clamp(2.6rem,7vw,5rem);margin:0 0 16px;line-height:1.05}
-h2{font-size:clamp(1.9rem,4vw,3rem);margin:0 0 18px;line-height:1.15}
-.lead{font-size:clamp(1.15rem,2.4vw,1.5rem);opacity:.92;line-height:1.5;margin:0 0 18px}
-.text p,.text li{font-size:clamp(1.05rem,2.1vw,1.35rem);line-height:1.5}
-.text p{margin:0 0 14px}
+h1{font-size:clamp(2.4rem,min(7vw,11vh),5rem);margin:0 0 14px;line-height:1.05}
+h2{font-size:clamp(1.6rem,min(4vw,6.5vh),2.9rem);margin:0 0 14px;line-height:1.15}
+.lead{font-size:clamp(1.05rem,min(2.2vw,3.8vh),1.45rem);opacity:.92;line-height:1.45;margin:0 0 14px}
+.text p,.text li{font-size:clamp(1rem,min(2vw,3.4vh),1.3rem);line-height:1.45}
+.text p{margin:0 0 12px}
 .text ul{padding-left:0;list-style:none;margin:0}
-.text li{margin:0 0 12px;padding-left:0}
+.text li{margin:0 0 10px;padding-left:0}
 .hint{margin-top:28px;font-size:15px;opacity:.6}
 .ok-end{font-size:clamp(1.2rem,2.5vw,1.6rem);color:#fde68a;font-weight:700;margin-top:18px}
 b.hl{color:#fde68a;font-weight:700}
 
 /* Karten */
 .cards{display:grid;gap:14px}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.25);border-radius:20px;padding:18px 22px}
-.card b{color:#fde68a;display:block;margin-bottom:4px;font-size:1.1em}
-.card p{margin:0;font-size:clamp(1.05rem,2.1vw,1.3rem);line-height:1.5}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.25);border-radius:20px;padding:12px 18px}
+.card b{color:#fde68a;display:block;margin-bottom:2px;font-size:1.05em}
+.card p{margin:0;font-size:clamp(1rem,min(2vw,3.3vh),1.25rem);line-height:1.4}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
 .chip{background:rgba(125,211,252,.16);border:1px solid rgba(125,211,252,.4);border-radius:999px;padding:10px 18px;font-size:1.05rem;font-weight:600}
 
@@ -56,12 +56,12 @@ b.hl{color:#fde68a;font-weight:700}
 .lbl-deep{fill:#ffffff;font:600 17px system-ui,-apple-system,sans-serif}
 
 /* Aufgaben */
-.row{background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.2);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
-.row p{margin:0;font-size:clamp(1.05rem,2.1vw,1.25rem);line-height:1.4}
+.row{background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.2);border-radius:18px;padding:10px 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.row p{margin:0;font-size:clamp(1rem,min(2vw,3.3vh),1.2rem);line-height:1.35}
 .choice{display:flex;gap:10px;flex-wrap:wrap}
 .choice button{font:inherit;font-weight:700;font-size:16px;padding:12px 18px;border-radius:14px;border:2px solid rgba(125,211,252,.45);background:transparent;color:#eaf6ff;cursor:pointer;min-height:50px}
 .choice button.sel{background:#7dd3fc;color:#06243d;border-color:#7dd3fc}
-textarea.notes{width:100%;min-height:170px;border-radius:18px;border:1px solid rgba(125,211,252,.35);background:rgba(0,0,0,.25);color:#eaf6ff;font:inherit;font-size:1.1rem;padding:14px 16px;resize:vertical;margin-top:8px}
+textarea.notes{width:100%;height:min(30vh,240px);border-radius:18px;border:1px solid rgba(125,211,252,.35);background:rgba(0,0,0,.25);color:#eaf6ff;font:inherit;font-size:1.05rem;padding:12px 16px;resize:none;margin-top:6px}
 textarea.notes::placeholder{color:rgba(234,246,255,.45)}
 .note-hint{font-size:14px;opacity:.6;margin:8px 0 0}
 
@@ -119,6 +119,7 @@ textarea.notes::placeholder{color:rgba(234,246,255,.45)}
           <li class="r">Mimik und Gestik</li>
           <li class="r">Handlungen</li>
         </ul>
+        <p class="r">Das Sichtbare ist nur die <b class="hl">Spitze</b>.</p>
       </div>
     </div>
   </section>
@@ -130,8 +131,14 @@ textarea.notes::placeholder{color:rgba(234,246,255,.45)}
       <div class="text">
         <div class="kicker">Teil 1 · Das Modell</div>
         <h2>Darunter liegt mehr</h2>
-        <p class="r">Der größere Teil liegt unter Wasser: die <b class="hl">inneren Ursachen</b> für unser Verhalten.</p>
-        <p class="r">Zum Beispiel Gefühle, Bedürfnisse, Erwartungen, Erfahrungen und Werte.</p>
+        <p class="r">Der größere Teil liegt unter Wasser.</p>
+        <p class="r">Dort liegen die <b class="hl">inneren Ursachen</b> für unser Verhalten:</p>
+        <ul>
+          <li class="r">Gefühle</li>
+          <li class="r">Bedürfnisse</li>
+          <li class="r">Erwartungen</li>
+          <li class="r">Erfahrungen und Werte</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -145,6 +152,7 @@ textarea.notes::placeholder{color:rgba(234,246,255,.45)}
         <h2>Alles hat einen Grund</h2>
         <p class="r">Jedes Verhalten hat innere Ursachen.</p>
         <p class="r">Wer nur das Sichtbare sieht, <b class="hl">deutet schnell falsch</b>.</p>
+        <p class="r">Deshalb: erst fragen, dann deuten.</p>
       </div>
     </div>
   </section>
@@ -196,6 +204,7 @@ textarea.notes::placeholder{color:rgba(234,246,255,.45)}
         <div class="kicker">Teil 2 · Eisberg anwenden</div>
         <h2>Was steckt dahinter?</h2>
         <p class="r"><b class="hl">Mögliche Deutung</b> – keine Gewissheit:</p>
+        <p class="r">Die Bewohnerin ist über 60 und merkt vielleicht, dass sie älter wird.</p>
         <ul>
           <li class="r">Sie ist verunsichert, wie es ihr allein geht.</li>
           <li class="r">Sie muss sich eingestehen, dass sie älter wird (über 60).</li>
@@ -364,6 +373,14 @@ prevBtn.addEventListener('click', prev);
 nextBtn.addEventListener('click', next);
 
 // Antippen: rechte Seite weiter, linke zurück
+/* ---------- Kein Zoomen, kein Scrollen ---------- */
+['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault()));
+document.addEventListener('touchmove', e => { if (!e.target.closest('textarea')) e.preventDefault(); }, { passive: false });
+document.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault();
+});
+
 document.addEventListener('click', e => {
   if (e.target.closest('button, textarea, input, .nav, .top')) return;
   if (e.clientX > innerWidth * 0.3) next(); else prev();
