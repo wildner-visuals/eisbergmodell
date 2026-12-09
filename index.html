@@ -360,6 +360,7 @@ document.querySelectorAll('[data-berg]').forEach(el => { el.innerHTML = bergSVG(
 
 /* ---------- Folien und Schritte ---------- */
 const deck = [...document.querySelectorAll('.slide')];
+deck.forEach(s => s.querySelectorAll('.lead, .hint, .ok-end, .note-hint, textarea.notes').forEach(el => el.classList.add('r')));
 let cur = 0;
 const bar = document.getElementById('bar');
 const count = document.getElementById('count');
@@ -373,27 +374,44 @@ function render() {
   nextBtn.textContent = cur === deck.length - 1 ? 'Ende' : 'Weiter ›';
 }
 
-// Folie wechseln. Vorwärts erscheinen alle Elemente nacheinander animiert,
-// rückwärts sind sie sofort da.
+// Drei Klicks pro Folie: 1) nur das Thema  2) alle Infos  3) nächste Folie
+let revealed = false;
+const hasItems = () => deck[cur].querySelector('.r') !== null;
+
+function reveal() {
+  const items = deck[cur].querySelectorAll('.r');
+  items.forEach((el, k) => { el.style.transitionDelay = (0.15 + k * 0.18) + 's'; });
+  requestAnimationFrame(() => requestAnimationFrame(() => items.forEach(el => el.classList.add('on'))));
+  revealed = true;
+}
+
+function hideItems() {
+  deck[cur].querySelectorAll('.r').forEach(el => { el.classList.remove('on'); el.style.transitionDelay = '0s'; });
+  revealed = false;
+}
+
 function show(i, dir) {
   cur = Math.max(0, Math.min(deck.length - 1, i));
   deck.forEach((s, k) => { s.classList.toggle('active', k === cur); s.inert = k !== cur; });
   deck[cur].scrollTop = 0;
-  const items = deck[cur].querySelectorAll('.r');
-  items.forEach((el, k) => {
-    el.classList.remove('on');
-    el.style.transitionDelay = dir > 0 ? (0.25 + k * 0.18) + 's' : '0s';
-  });
   if (dir > 0) {
-    requestAnimationFrame(() => requestAnimationFrame(() => items.forEach(el => el.classList.add('on'))));
+    hideItems();
   } else {
-    items.forEach(el => el.classList.add('on'));
+    deck[cur].querySelectorAll('.r').forEach(el => { el.classList.add('on'); el.style.transitionDelay = '0s'; });
+    revealed = true;
   }
   render();
 }
 
-function next() { show(cur + 1, 1); }
-function prev() { show(cur - 1, -1); }
+function next() {
+  if (!revealed && hasItems()) { reveal(); return; }
+  show(cur + 1, 1);
+}
+
+function prev() {
+  if (revealed && hasItems()) { hideItems(); return; }
+  show(cur - 1, -1);
+}
 
 prevBtn.addEventListener('click', prev);
 nextBtn.addEventListener('click', next);
@@ -452,7 +470,7 @@ function resetStation() {
     document.getElementById(id).value = '';
   });
   document.querySelectorAll('.choice button.sel').forEach(b => b.classList.remove('sel'));
-  show(0, -1);
+  show(0, 1);
 }
 document.getElementById('home').addEventListener('click', resetStation);
 
