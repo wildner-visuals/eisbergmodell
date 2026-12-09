@@ -77,6 +77,9 @@ textarea.notes::placeholder{color:rgba(234,246,255,.45)}
 
 @media (max-width:760px){
   html,body{touch-action:pan-y}
+  .wrap,.center,.split{min-height:0;justify-content:flex-start;align-items:flex-start}
+  .center{align-items:center}
+  .split{align-items:start}
   .slide{padding:4px 5vw 4px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   .split{grid-template-columns:1fr;align-content:center;gap:8px}
   .split .berg{max-height:30vh;width:auto;max-width:100%;margin:0 auto;display:block}
