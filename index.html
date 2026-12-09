@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Eisbergmodell – Station 7</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%8A%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:radial-gradient(1200px 800px at 75% -10%,#16426b 0,#0b1f3a 45%,#061426 100%);color:#eaf6ff;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+textarea{user-select:text}
+
+/* Kopfzeile */
+.top{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px;z-index:5}
+.bar{flex:1;height:6px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dd3fc,#fbbf24);transition:width .5s ease}
+.count{font-size:14px;opacity:.7;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.timer{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;font-weight:700;font-size:16px}
+.timer.done{color:#fca5a5}
+.timer button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:12px;padding:8px 14px;background:rgba(255,255,255,.12);color:#eaf6ff;cursor:pointer}
+
+/* Folien */
+.deck{position:fixed;top:64px;bottom:96px;left:0;right:0}
+.slide{position:absolute;inset:0;padding:12px 6vw 24px;opacity:0;transform:translateX(40px);transition:opacity .6s ease,transform .6s ease;pointer-events:none;overflow:auto}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.wrap{max-width:1100px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.split{max-width:1200px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center}
+.center{min-height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+.kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#7dd3fc;font-weight:700;margin-bottom:10px}
+h1{font-size:clamp(2.6rem,7vw,5rem);margin:0 0 16px;line-height:1.05}
+h2{font-size:clamp(1.9rem,4vw,3rem);margin:0 0 18px;line-height:1.15}
+.lead{font-size:clamp(1.15rem,2.4vw,1.5rem);opacity:.92;line-height:1.5;margin:0 0 18px}
+.text p,.text li{font-size:clamp(1.05rem,2.1vw,1.35rem);line-height:1.5}
+.text p{margin:0 0 14px}
+.text ul{padding-left:0;list-style:none;margin:0}
+.text li{margin:0 0 12px;padding-left:0}
+.hint{margin-top:28px;font-size:15px;opacity:.6}
+.ok-end{font-size:clamp(1.2rem,2.5vw,1.6rem);color:#fde68a;font-weight:700;margin-top:18px}
+b.hl{color:#fde68a;font-weight:700}
+
+/* Karten */
+.cards{display:grid;gap:14px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.25);border-radius:20px;padding:18px 22px}
+.card b{color:#fde68a;display:block;margin-bottom:4px;font-size:1.1em}
+.card p{margin:0;font-size:clamp(1.05rem,2.1vw,1.3rem);line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
+.chip{background:rgba(125,211,252,.16);border:1px solid rgba(125,211,252,.4);border-radius:999px;padding:10px 18px;font-size:1.05rem;font-weight:600}
+
+/* Eisberg */
+.berg{width:100%;height:auto;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.wave{fill:none;stroke:#e6f7ff;stroke-opacity:.85;stroke-width:3;animation:drift 3.5s linear infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-100px)}}
+.lbl-sky{fill:#0b1f3a;font:700 21px system-ui,-apple-system,sans-serif}
+.lbl-deep{fill:#ffffff;font:600 17px system-ui,-apple-system,sans-serif}
+
+/* Aufgaben */
+.row{background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.2);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.row p{margin:0;font-size:clamp(1.05rem,2.1vw,1.25rem);line-height:1.4}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{font:inherit;font-weight:700;font-size:16px;padding:12px 18px;border-radius:14px;border:2px solid rgba(125,211,252,.45);background:transparent;color:#eaf6ff;cursor:pointer;min-height:50px}
+.choice button.sel{background:#7dd3fc;color:#06243d;border-color:#7dd3fc}
+textarea.notes{width:100%;min-height:170px;border-radius:18px;border:1px solid rgba(125,211,252,.35);background:rgba(0,0,0,.25);color:#eaf6ff;font:inherit;font-size:1.1rem;padding:14px 16px;resize:vertical;margin-top:8px}
+textarea.notes::placeholder{color:rgba(234,246,255,.45)}
+.note-hint{font-size:14px;opacity:.6;margin:8px 0 0}
+
+/* Animation der Schritte */
+.r{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.r.on{opacity:1;transform:none}
+
+/* Navigation */
+.nav{position:fixed;bottom:0;left:0;right:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:12px;z-index:5}
+.nav button{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:18px;min-height:60px;min-width:150px;background:rgba(255,255,255,.1);color:#eaf6ff;cursor:pointer;padding:0 22px}
+.nav button.primary{background:linear-gradient(135deg,#7dd3fc,#38bdf8);color:#06243d}
+.nav button:disabled{opacity:.3;cursor:default}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr;align-content:start;gap:18px}
+  .slide{padding-top:8px}
+  .nav button{min-width:110px;font-size:16px}
+  .timer span.label{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar"><i id="bar"></i></div>
+  <div class="count" id="count">1 / 13</div>
+  <div class="timer" id="timerBox">
+    <span id="time">20:00</span>
+    <button id="tbtn" type="button">Start</button>
+  </div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- 1 Titel -->
+  <section class="slide">
+    <div class="center">
+      <div class="kicker">Station 7 · Lernfeld 2 · Gelingende Kommunikation</div>
+      <h1>Das Eisbergmodell</h1>
+      <p class="lead">Was man sieht – und was dahintersteckt</p>
+      <p class="hint">Weiter: antippen, wischen oder die Pfeiltaste drücken</p>
+    </div>
+  </section>
+
+  <!-- 2 Eisberg Stufe 1 -->
+  <section class="slide">
+    <div class="split">
+      <div data-berg="1"></div>
+      <div class="text">
+        <div class="kicker">Teil 1 · Das Modell</div>
+        <h2>Was wir sehen</h2>
+        <p class="r">Über der Wasseroberfläche liegt nur das <b class="hl">Verhalten</b>:</p>
+        <ul>
+          <li class="r">Worte und Sätze</li>
+          <li class="r">Mimik und Gestik</li>
+          <li class="r">Handlungen</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Eisberg Stufe 2 -->
+  <section class="slide">
+    <div class="split">
+      <div data-berg="2"></div>
+      <div class="text">
+        <div class="kicker">Teil 1 · Das Modell</div>
+        <h2>Darunter liegt mehr</h2>
+        <p class="r">Der größere Teil liegt unter Wasser: die <b class="hl">inneren Ursachen</b> für unser Verhalten.</p>
+        <p class="r">Zum Beispiel Gefühle, Bedürfnisse, Erwartungen, Erfahrungen und Werte.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Eisberg Stufe 3 -->
+  <section class="slide">
+    <div class="split">
+      <div data-berg="3"></div>
+      <div class="text">
+        <div class="kicker">Teil 1 · Das Modell</div>
+        <h2>Alles hat einen Grund</h2>
+        <p class="r">Jedes Verhalten hat innere Ursachen.</p>
+        <p class="r">Wer nur das Sichtbare sieht, <b class="hl">deutet schnell falsch</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Gesprächsregeln -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="kicker">Teil 1 · Gesprächsregeln</div>
+      <h2>Drei Regeln für das Gespräch</h2>
+      <div class="cards">
+        <div class="card r"><b>1 · Beobachten</b><p>Erst beschreiben, was man sieht – noch nicht deuten.</p></div>
+        <div class="card r"><b>2 · Nachfragen</b><p>Lieber fragen, als etwas anzunehmen.</p></div>
+        <div class="card r"><b>3 · Gefühle ernst nehmen</b><p>Gefühle benennen und nicht kleinreden.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Situation -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="kicker">Teil 2 · Die Situation</div>
+      <h2>Früher und heute</h2>
+      <div class="cards">
+        <div class="card r"><b>Vor Corona</b><p>Sie holte ihr Geld selbstständig mit dem Bus. Die Fahrt dauerte manchmal bis zu 4 Stunden.</p></div>
+        <div class="card r"><b>Während Corona</b><p>Sie wurde gefahren. Den Weg machte sie nicht mehr allein.</p></div>
+        <div class="card r"><b>Heute</b><p>Sie geht den Weg wieder selbstständig.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Beobachtung -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="kicker">Teil 2 · Die Beobachtung</div>
+      <h2>Was wir sehen</h2>
+      <div class="cards">
+        <div class="card r"><b>Am Bus-Halt</b><p>Sie kratzt sich stark, während sie wartet.</p></div>
+        <div class="card r"><b>Unterwegs</b><p>Sie kratzt sich auch während der Fahrt immer wieder stark.</p></div>
+        <div class="card r"><b>Zurück gefragt</b><p>Sie sagt: „Nee, alles gut.“</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 Eisberg anwenden -->
+  <section class="slide">
+    <div class="split">
+      <div data-berg="7"></div>
+      <div class="text">
+        <div class="kicker">Teil 2 · Eisberg anwenden</div>
+        <h2>Was steckt dahinter?</h2>
+        <p class="r"><b class="hl">Mögliche Deutung</b> – keine Gewissheit:</p>
+        <ul>
+          <li class="r">Sie ist verunsichert, wie es ihr allein geht.</li>
+          <li class="r">Sie muss sich eingestehen, dass sie älter wird (über 60).</li>
+          <li class="r">Sie möchte weiterhin selbstständig bleiben.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 Gemeinsam prüfen -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="kicker">Teil 2 · Gemeinsam prüfen</div>
+      <h2>Schritt für Schritt</h2>
+      <p class="lead r">Einzelne Stationen gemeinsam durchgehen und genau beobachten:</p>
+      <div class="chips">
+        <span class="chip r">Weg zur Haltestelle</span>
+        <span class="chip r">Warten am Bus</span>
+        <span class="chip r">Fahrt</span>
+        <span class="chip r">Geld holen</span>
+        <span class="chip r">Rückweg</span>
+      </div>
+      <p class="lead r"><b class="hl">Frage:</b> Bei welcher Station wird die Nervosität deutlich größer?</p>
+    </div>
+  </section>
+
+  <!-- 10 Aufgabe 1 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="kicker">Aufgabe 1 · Zuordnen</div>
+      <h2>Sichtbar oder unter Wasser?</h2>
+      <p class="lead">Tippe bei jeder Aussage die passende Ebene an.</p>
+      <div class="row r">
+        <p>Sie kratzt sich, während sie auf den Bus wartet.</p>
+        <div class="choice"><button type="button">sichtbar</button><button type="button">unter Wasser</button></div>
+      </div>
+      <div class="row r">
+        <p>Sie sagt: „Nee, alles gut.“</p>
+        <div class="choice"><button type="button">sichtbar</button><button type="button">unter Wasser</button></div>
+      </div>
+      <div class="row r">
+        <p>Sie hat Angst, die Fahrt nicht mehr allein zu schaffen.</p>
+        <div class="choice"><button type="button">sichtbar</button><button type="button">unter Wasser</button></div>
+      </div>
+      <div class="row r">
+        <p>Sie möchte ihr Geld weiterhin selbstständig holen.</p>
+        <div class="choice"><button type="button">sichtbar</button><button type="button">unter Wasser</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Aufgabe 2 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="kicker">Aufgabe 2 · Deuten</div>
+      <h2>Was könnte hinter dem Kratzen stecken?</h2>
+      <p class="lead">Nenne mindestens zwei Gefühle oder Bedürfnisse und begründe kurz, warum.</p>
+      <textarea class="notes" id="a2" placeholder="Eure Stichpunkte hier …"></textarea>
+      <p class="note-hint">Die Notizen bleiben nur auf diesem Gerät gespeichert.</p>
+    </div>
+  </section>
+
+  <!-- 12 Aufgabe 3 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="kicker">Aufgabe 3 · Gespräch</div>
+      <h2>Das Gespräch beginnen</h2>
+      <p class="lead">Formuliere einen Satz, mit dem du die Bewohnerin ansprichst. Er soll nicht bewerten und nicht drängen.</p>
+      <textarea class="notes" id="a3" placeholder="Euer Satz hier …"></textarea>
+      <p class="note-hint">Die Notizen bleiben nur auf diesem Gerät gespeichert.</p>
+    </div>
+  </section>
+
+  <!-- 13 Ende -->
+  <section class="slide">
+    <div class="center">
+      <div class="kicker">Geschafft</div>
+      <h1>Danke fürs Zuhören!</h1>
+      <p class="lead">Fragen an die Gruppe? Welcher Gedanke hat dich am meisten überrascht?</p>
+      <p class="ok-end">Viel Spaß und Erfolg!</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="nav">
+  <button type="button" id="prev">‹ Zurück</button>
+  <button type="button" id="next" class="primary">Weiter ›</button>
+</nav>
+
+<script>
+/* ---------- Eisberg-Grafik ---------- */
+const WAVE = (() => { let d = 'M-100 170 q25 -10 50 0'; for (let x = -50; x < 700; x += 50) d += ' t50 0'; return d; })();
+const BERGS = {
+  '1': { tip: ['Sichtbar:', 'Verhalten'], under: 'none' },
+  '2': { tip: ['Sichtbar:', 'Verhalten'], under: 'r' },
+  '3': { tip: ['Sichtbar:', 'Verhalten'], under: 'static', labels: ['Gefühle', 'Bedürfnisse', 'Erwartungen', 'Werte', 'Erfahrungen', 'Gedanken'] },
+  '7': { tip: ['Sichtbar:', 'Kratzen,', 'Warten,', '„Alles gut“'], under: 'static', labels: ['Unsicherheit', 'Angst vor Kontrollverlust', 'Älterwerden', 'Wunsch nach Selbstständigkeit'] }
+};
+const UNDER_SHAPE = '250,170 415,170 480,250 440,340 340,385 210,360 140,270 180,190';
+
+function bergSVG(cfg) {
+  let inner = '<polygon points="250,170 300,70 335,115 365,85 415,170" fill="url(#ice)"/>';
+  cfg.tip.forEach((t, i) => { inner += `<text x="440" y="${90 + i * 24}" class="lbl-sky">${t}</text>`; });
+  if (cfg.under === 'static') inner += `<polygon points="${UNDER_SHAPE}" fill="url(#deep)"/>`;
+  if (cfg.under === 'r') inner += `<g class="r"><polygon points="${UNDER_SHAPE}" fill="url(#deep)"/><text x="300" y="262" text-anchor="middle" class="lbl-deep">Unter Wasser: ?</text></g>`;
+  if (cfg.labels) {
+    const n = cfg.labels.length;
+    cfg.labels.forEach((t, i) => {
+      const y = 280 + (i - (n - 1) / 2) * 34;
+      inner += `<text x="300" y="${y}" text-anchor="middle" class="lbl-deep r">${t}</text>`;
+    });
+  }
+  return `<svg viewBox="0 0 600 420" class="berg" role="img" aria-label="Eisbergmodell">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f4"/><stop offset="1" stop-color="#e3f6ff"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14608f"/><stop offset="1" stop-color="#061e35"/></linearGradient>
+      <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8e6ff"/></linearGradient>
+      <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff" stop-opacity=".85"/><stop offset="1" stop-color="#2f7fb5" stop-opacity=".75"/></linearGradient>
+    </defs>
+    <rect width="600" height="170" fill="url(#sky)"/>
+    <rect y="170" width="600" height="250" fill="url(#sea)"/>
+    ${inner}
+    <path class="wave" d="${WAVE}"/>
+  </svg>`;
+}
+document.querySelectorAll('[data-berg]').forEach(el => { el.innerHTML = bergSVG(BERGS[el.dataset.berg]); });
+
+/* ---------- Folien und Schritte ---------- */
+const deck = [...document.querySelectorAll('.slide')];
+let cur = 0;
+const bar = document.getElementById('bar');
+const count = document.getElementById('count');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+
+function render() {
+  bar.style.width = (cur / (deck.length - 1)) * 100 + '%';
+  count.textContent = (cur + 1) + ' / ' + deck.length;
+  prevBtn.disabled = cur === 0;
+  nextBtn.textContent = cur === deck.length - 1 ? 'Ende' : 'Weiter ›';
+}
+
+// dir > 0: vorwärts, Schritte zurücksetzen · dir < 0: rückwärts, alles zeigen
+function show(i, dir) {
+  cur = Math.max(0, Math.min(deck.length - 1, i));
+  deck.forEach((s, k) => { s.classList.toggle('active', k === cur); s.inert = k !== cur; });
+  deck[cur].scrollTop = 0;
+  deck[cur].querySelectorAll('.r').forEach(el => el.classList.toggle('on', dir < 0));
+  render();
+}
+
+function next() {
+  const hidden = deck[cur].querySelector('.r:not(.on)');
+  if (hidden) { hidden.classList.add('on'); return; }
+  show(cur + 1, 1);
+}
+
+function prev() {
+  const shown = deck[cur].querySelectorAll('.r.on');
+  if (shown.length) { shown[shown.length - 1].classList.remove('on'); return; }
+  show(cur - 1, -1);
+}
+
+prevBtn.addEventListener('click', prev);
+nextBtn.addEventListener('click', next);
+
+// Antippen: rechte Seite weiter, linke zurück
+document.addEventListener('click', e => {
+  if (e.target.closest('button, textarea, input, .nav, .top')) return;
+  if (e.clientX > innerWidth * 0.3) next(); else prev();
+});
+
+// Tastatur
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA') return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+});
+
+// Wischen
+let touchX = null;
+document.getElementById('deck').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+document.getElementById('deck').addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+}, { passive: true });
+
+/* ---------- Auswahl bei Aufgabe 1 ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.choice button');
+  if (!b) return;
+  b.parentNode.querySelectorAll('button').forEach(x => x.classList.remove('sel'));
+  b.classList.add('sel');
+});
+
+/* ---------- Notizen merken (nur auf diesem Gerät) ---------- */
+['a2', 'a3'].forEach(id => {
+  const el = document.getElementById(id);
+  el.value = localStorage.getItem('eisberg-' + id) || '';
+  el.addEventListener('input', () => localStorage.setItem('eisberg-' + id, el.value));
+});
+
+/* ---------- Stationszeit: 20 Minuten ---------- */
+const timeEl = document.getElementById('time');
+const tbtn = document.getElementById('tbtn');
+const timerBox = document.getElementById('timerBox');
+let left = 20 * 60, timerId = null;
+
+function paintTimer() {
+  const m = Math.floor(left / 60), s = left % 60;
+  timeEl.textContent = m + ':' + String(s).padStart(2, '0');
+  timerBox.classList.toggle('done', left === 0);
+}
+tbtn.addEventListener('click', () => {
+  if (timerId) {
+    clearInterval(timerId); timerId = null; tbtn.textContent = 'Start';
+  } else {
+    if (left === 0) left = 20 * 60;
+    tbtn.textContent = 'Pause';
+    timerId = setInterval(() => {
+      left = Math.max(0, left - 1);
+      paintTimer();
+      if (left === 0) { clearInterval(timerId); timerId = null; tbtn.textContent = 'Neu starten'; }
+    }, 1000);
+  }
+  paintTimer();
+});
+paintTimer();
+
+show(0, 0);
+</script>
+</body>
+</html>
