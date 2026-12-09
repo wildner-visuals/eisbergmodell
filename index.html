@@ -444,7 +444,16 @@ document.addEventListener('click', e => {
 });
 
 
-document.getElementById('home').addEventListener('click', () => show(0, 0));
+// Start: alles für die nächste Gruppe zurücksetzen
+function resetStation() {
+  ['a2', 'a3'].forEach(id => {
+    localStorage.removeItem('eisberg-' + id);
+    document.getElementById(id).value = '';
+  });
+  document.querySelectorAll('.choice button.sel').forEach(b => b.classList.remove('sel'));
+  show(0, 0);
+}
+document.getElementById('home').addEventListener('click', resetStation);
 
 show(0, 0);
 </script>
