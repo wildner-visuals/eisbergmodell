@@ -122,6 +122,50 @@ h2{text-shadow:0 2px 18px rgba(0,0,0,.25)}
 .more[open] p{animation:fadeIn .5s ease both}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .chip{box-shadow:0 6px 16px rgba(0,0,0,.2)}
+
+/* ---------- Neues Design ---------- */
+body{background:radial-gradient(900px 600px at 80% -5%,#1d5a8c 0,rgba(29,90,140,0) 60%),radial-gradient(800px 600px at 5% 105%,#0f4c6e 0,rgba(15,76,110,0) 60%),linear-gradient(180deg,#0c2444,#07172b 55%,#040e1c)}
+h1{letter-spacing:-.02em;background:linear-gradient(180deg,#fff 30%,#a8defc);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+h2{letter-spacing:-.01em}
+.kicker{display:inline-flex;align-self:flex-start;align-items:center;background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.3);border-radius:999px;padding:6px 16px;font-size:12.5px;margin-bottom:12px}
+.center .kicker{align-self:center}
+.kicker::before{width:8px;height:8px;border-radius:50%;background:#fbbf24;box-shadow:0 0 10px #fbbf24}
+.bar{height:8px}
+.berg{box-shadow:0 26px 70px rgba(0,0,0,.45),0 0 0 1px rgba(186,230,253,.22);display:block}
+.lbl-sky{font-size:19px}
+.lbl-deep{font-size:16px;font-weight:700}
+.pill{fill:#06243d;fill-opacity:.74;stroke:#bae6fd;stroke-opacity:.55;stroke-width:1.2}
+.bubble{fill:#e0f4ff;fill-opacity:.35;animation:rise 7s ease-in infinite}
+@keyframes rise{from{transform:translateY(20px);opacity:0}20%{opacity:1}to{transform:translateY(-90px);opacity:0}}
+.hero{width:min(52vw,52vh,480px);margin-bottom:18px}
+.text ul{display:grid;gap:8px;margin-bottom:12px}
+.text li{display:flex;gap:12px;align-items:center;margin:0;background:rgba(255,255,255,.06);border-radius:14px;padding:8px 14px}
+.text li::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;transform:rotate(45deg);background:linear-gradient(135deg,#fff,#7dd3fc)}
+.card{border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);border-left:5px solid #7dd3fc;padding:14px 20px}
+.grid2{grid-template-columns:1fr 1fr}
+.stations{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:10px 0 22px;counter-reset:st}
+.stations .chip{counter-increment:st;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border-radius:18px;padding:14px 8px;font-size:1rem}
+.stations .chip::before{content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#fde68a,#fbbf24);color:#06243d;font-weight:800}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tasks .row{margin:0;justify-content:space-between;padding:14px 18px;border-radius:18px}
+.tasks .choice button{flex:1}
+.choice button.sel{box-shadow:0 0 22px rgba(125,211,252,.55)}
+.nav button.primary{box-shadow:0 10px 26px rgba(56,189,248,.35)}
+@media (max-width:760px){
+  .grid2,.tasks{grid-template-columns:1fr;gap:6px}
+  .stations{grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+  .stations .chip{font-size:.8rem;padding:8px 4px}
+  .hero{width:80vw;max-height:32vh}
+  .text li{padding:5px 10px}
+  .text ul{gap:5px}
+}
+@media (min-width:761px) and (max-height:830px){
+  .text ul{gap:6px}.text li{padding:5px 14px}
+  .card{padding:9px 18px}.cards{gap:9px}
+  .more{margin-top:10px;padding:8px 16px}
+}
+@media (min-width:761px){.split{align-content:center}.split{row-gap:0}.split>.text{grid-column:2;grid-row:1/span 2}.split>.more{grid-column:1;width:100%;align-self:start}}
+@media (prefers-reduced-motion:reduce){.wave,.bubble,.bg span{animation:none}}
 </style>
 </head>
 <body>
@@ -139,6 +183,7 @@ h2{text-shadow:0 2px 18px rgba(0,0,0,.25)}
   <!-- 1 Titel -->
   <section class="slide">
     <div class="center">
+      <div class="hero" data-berg="3s"></div>
       <div class="kicker">Station 7 · Lernfeld 2 · Gelingende Kommunikation</div>
       <h1>Das Eisbergmodell</h1>
       <p class="lead">Was man sieht – und was dahintersteckt</p>
@@ -228,7 +273,7 @@ h2{text-shadow:0 2px 18px rgba(0,0,0,.25)}
       <div class="kicker">Teil 2 · Die Beobachtung</div>
       <h2>Was wir sehen</h2>
       <p class="lead r">Hier geht es nur darum, was man sieht und hört, nicht darum, was dahintersteckt.</p>
-      <div class="cards">
+      <div class="cards grid2">
         <div class="card r"><b>Am Bus-Halt</b><p>Sie kratzt sich stark, während sie wartet.</p></div>
         <div class="card r"><b>Unterwegs</b><p>Sie kratzt sich auch während der Fahrt immer wieder stark.</p></div>
         <div class="card r"><b>Zurück gefragt</b><p>Sie sagt: „Nee, alles gut.“</p></div>
@@ -262,7 +307,7 @@ h2{text-shadow:0 2px 18px rgba(0,0,0,.25)}
       <div class="kicker">Teil 2 · Gemeinsam prüfen</div>
       <h2>Schritt für Schritt</h2>
       <p class="lead r">Einzelne Stationen gemeinsam durchgehen und genau beobachten:</p>
-      <div class="chips">
+      <div class="stations">
         <span class="chip r">Weg zur Haltestelle</span>
         <span class="chip r">Warten am Bus</span>
         <span class="chip r">Fahrt</span>
@@ -280,6 +325,7 @@ h2{text-shadow:0 2px 18px rgba(0,0,0,.25)}
       <div class="kicker">Aufgabe 1 · Zuordnen</div>
       <h2>Sichtbar oder unter Wasser?</h2>
       <p class="lead">Tippe bei jeder Aussage die passende Ebene an.</p>
+      <div class="tasks">
       <div class="row r">
         <p>Sie kratzt sich, während sie auf den Bus wartet.</p>
         <div class="choice"><button type="button">sichtbar</button><button type="button">unter Wasser</button></div>
@@ -295,6 +341,7 @@ h2{text-shadow:0 2px 18px rgba(0,0,0,.25)}
       <div class="row r">
         <p>Sie möchte ihr Geld weiterhin selbstständig holen.</p>
         <div class="choice"><button type="button">sichtbar</button><button type="button">unter Wasser</button></div>
+      </div>
       </div>
     </div>
   </section>
@@ -356,31 +403,50 @@ const BERGS = {
   '1': { tip: ['Sichtbar:', 'Verhalten'], under: 'none' },
   '2': { tip: ['Sichtbar:', 'Verhalten'], under: 'r' },
   '3': { tip: ['Sichtbar:', 'Verhalten'], under: 'static', labels: ['Gefühle', 'Bedürfnisse', 'Erwartungen', 'Werte', 'Erfahrungen', 'Gedanken'] },
+  '3s': { tip: [], under: 'static' },
   '7': { tip: ['Sichtbar:', 'Kratzen,', 'Warten,', '„Alles gut“'], under: 'static', labels: ['Unsicherheit', 'Angst vor Kontrollverlust', 'Älterwerden', 'Wunsch nach Selbstständigkeit'] }
 };
-const UNDER_SHAPE = '250,170 415,170 480,250 440,340 340,385 210,360 140,270 180,190';
 
 function bergSVG(cfg) {
-  let inner = '<polygon points="250,170 300,70 335,115 365,85 415,170" fill="url(#ice)"/>';
-  cfg.tip.forEach((t, i) => { inner += `<text x="440" y="${90 + i * 24}" class="lbl-sky">${t}</text>`; });
-  if (cfg.under === 'static') inner += `<polygon points="${UNDER_SHAPE}" fill="url(#deep)"/>`;
-  if (cfg.under === 'r') inner += `<g class="r"><polygon points="${UNDER_SHAPE}" fill="url(#deep)"/><text x="300" y="262" text-anchor="middle" class="lbl-deep">Unter Wasser: ?</text></g>`;
+  const id = 'b' + (bergSVG.n = (bergSVG.n || 0) + 1);
+  const tip = '<g filter="url(#' + id + 'g)">'
+    + '<polygon points="232,170 268,128 290,86 303,56 322,92 338,108 364,72 384,112 402,128 428,170" fill="url(#' + id + 'i)"/>'
+    + '<polygon points="303,56 322,92 338,108 326,170 290,170 310,118" fill="#9fd6f5" opacity=".75"/>'
+    + '<polygon points="364,72 384,112 402,128 428,170 376,170 370,120" fill="#86c6ec" opacity=".8"/>'
+    + '<polygon points="268,128 290,86 303,56 292,112 262,170 232,170" fill="#fff" opacity=".85"/></g>';
+  const under = '<polygon points="232,170 428,170 456,205 500,252 474,300 462,352 402,382 352,408 292,388 226,378 178,328 142,278 166,232 188,194" fill="url(#' + id + 'd)" stroke="#bae6fd" stroke-opacity=".45" stroke-width="1.5"/>'
+    + '<polygon points="232,170 188,194 166,232 142,278 178,328 226,378 244,300 262,224" fill="#fff" opacity=".13"/>'
+    + '<polygon points="428,170 456,205 500,252 474,300 462,352 402,382 392,296 404,222" fill="#04233d" opacity=".22"/>';
+  let inner = tip;
+  cfg.tip.forEach((t, i) => { inner += `<text x="438" y="${58 + i * 25}" class="lbl-sky">${t}</text>`; });
+  if (cfg.under === 'static') inner += under;
+  if (cfg.under === 'r') inner += `<g class="r">${under}<text x="318" y="300" text-anchor="middle" style="font:800 64px system-ui;fill:#fff;opacity:.9">?</text></g>`;
   if (cfg.labels) {
     const n = cfg.labels.length;
     cfg.labels.forEach((t, i) => {
-      const y = 280 + (i - (n - 1) / 2) * 34;
-      inner += `<text x="300" y="${y}" text-anchor="middle" class="lbl-deep r">${t}</text>`;
+      const y = 282 + (i - (n - 1) / 2) * (n > 4 ? 34 : 42);
+      const w = t.length * 8.8 + 30;
+      inner += `<g class="r"><rect class="pill" x="${318 - w / 2}" y="${y - 20}" width="${w}" height="28" rx="14"/><text x="318" y="${y}" text-anchor="middle" class="lbl-deep">${t}</text></g>`;
     });
   }
+  const bubbles = [[70,390,5,0],[96,350,3,2],[540,370,6,1],[560,320,3,4],[118,398,2,5],[520,400,4,3]]
+    .map(b => `<circle class="bubble" cx="${b[0]}" cy="${b[1]}" r="${b[2]}" style="animation-delay:${b[3]}s"/>`).join('');
   return `<svg viewBox="0 0 600 420" class="berg" role="img" aria-label="Eisbergmodell">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173f66"/><stop offset="1" stop-color="#2d6794"/></linearGradient>
-      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14608f"/><stop offset="1" stop-color="#061e35"/></linearGradient>
-      <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8e6ff"/></linearGradient>
-      <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff" stop-opacity=".85"/><stop offset="1" stop-color="#2f7fb5" stop-opacity=".75"/></linearGradient>
+      <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2a4d"/><stop offset=".65" stop-color="#2b6a9b"/><stop offset="1" stop-color="#f2b880"/></linearGradient>
+      <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1780b0"/><stop offset=".45" stop-color="#0c4a73"/><stop offset="1" stop-color="#031527"/></linearGradient>
+      <linearGradient id="${id}i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cdeeff"/></linearGradient>
+      <linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4e6ff" stop-opacity=".88"/><stop offset="1" stop-color="#1f6a9e" stop-opacity=".72"/></linearGradient>
+      <radialGradient id="${id}o"><stop offset="0" stop-color="#fff3cf"/><stop offset=".25" stop-color="#fde68a" stop-opacity=".8"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+      <filter id="${id}g" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#e0f4ff" flood-opacity=".55"/></filter>
     </defs>
-    <rect width="600" height="170" fill="url(#sky)"/>
-    <rect y="170" width="600" height="250" fill="url(#sea)"/>
+    <rect width="600" height="170" fill="url(#${id}s)"/>
+    <circle cx="92" cy="62" r="54" fill="url(#${id}o)"/>
+    <g fill="#fff" opacity=".7"><circle cx="190" cy="34" r="1.4"/><circle cx="240" cy="62" r="1"/><circle cx="420" cy="26" r="1.2"/><circle cx="536" cy="40" r="1.5"/><circle cx="160" cy="84" r="1"/></g>
+    <path d="M0 170 L46 146 L80 162 L112 150 L150 170 Z M470 170 L505 154 L534 164 L566 142 L600 166 L600 170 Z" fill="#8fc4e6" opacity=".45"/>
+    <rect y="170" width="600" height="250" fill="url(#${id}w)"/>
+    <g fill="#bae6fd" opacity=".07"><polygon points="60,170 110,170 40,420 -20,420"/><polygon points="190,170 220,170 180,420 130,420"/><polygon points="470,170 520,170 600,420 530,420"/></g>
+    ${bubbles}
     ${inner}
     <path class="wave" d="${WAVE}"/>
   </svg>`;
