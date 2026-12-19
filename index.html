@@ -586,6 +586,8 @@ function render() {
 
 // Drei Klicks pro Folie: 1) nur das Thema  2) alle Infos  3) nächste Folie
 let revealed = false;
+const LOESUNG_SEKUNDEN = 45; // so lange bleiben die Lösungen stehen
+let autoReset = null;
 const hasItems = () => deck[cur].querySelector('.r') !== null;
 
 function reveal() {
@@ -593,14 +595,19 @@ function reveal() {
   items.forEach((el, k) => { el.style.transitionDelay = (0.15 + k * 0.18) + 's'; });
   requestAnimationFrame(() => requestAnimationFrame(() => items.forEach(el => el.classList.add('on'))));
   revealed = true;
+  // Lösungen: nach einer Weile automatisch zurück zum Start
+  clearTimeout(autoReset);
+  if (cur === deck.length - 1) autoReset = setTimeout(() => resetStation(), LOESUNG_SEKUNDEN * 1000);
 }
 
 function hideItems() {
+  clearTimeout(autoReset);
   deck[cur].querySelectorAll('.r').forEach(el => { el.classList.remove('on'); el.style.transitionDelay = '0s'; });
   revealed = false;
 }
 
 function show(i, dir) {
+  clearTimeout(autoReset);
   cur = Math.max(0, Math.min(deck.length - 1, i));
   deck.forEach((s, k) => { s.classList.toggle('active', k === cur); s.inert = k !== cur; });
   deck[cur].scrollTop = 0;
